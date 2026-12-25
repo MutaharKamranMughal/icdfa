@@ -1,0 +1,28 @@
+===== STEP 3: acquisition and SHA-256   2026-12-25T15:48:36Z
+source: /dev/rdisk4   destination: /Users/zainabarshad/Desktop/Advanced Critical Infrastructure Security/ACICP314 - Digital Forensics/USB_Acquisition_Lab/Acquisition/MUTAHAR_USB_image.dd
+tools: /bin/dd (BSD dd, macOS 26.6.2), shasum 6.02
+[2026-12-25T15:48:36Z] unmounting source volume (no further writes to source)
+Unmount of all volumes on disk4 was successful
+source size: 67108864 Bytes
+
+[2026-12-25T15:48:37Z] SHA-256 of ENTIRE source device /dev/rdisk4 (before acquisition):
+fd1e465c6be18878f01fc956bdd8111e03c944db6e09453c94856d78748f1ba9  /dev/rdisk4
+
+[2026-12-25T15:48:38Z] dd if=/dev/rdisk4 of=/Users/zainabarshad/Desktop/Advanced Critical Infrastructure Security/ACICP314 - Digital Forensics/USB_Acquisition_Lab/Acquisition/MUTAHAR_USB_image.dd bs=1m
+64+0 records in
+64+0 records out
+67108864 bytes transferred in 0.128256 secs (523241517 bytes/sec)
+[2026-12-25T15:48:38Z] dd exit code: 0
+-rw-r--r--  1 zainabarshad  staff  67108864 Dec 25 20:48 /Users/zainabarshad/Desktop/Advanced Critical Infrastructure Security/ACICP314 - Digital Forensics/USB_Acquisition_Lab/Acquisition/MUTAHAR_USB_image.dd
+
+[2026-12-25T15:48:38Z] SHA-256 of raw image:
+fd1e465c6be18878f01fc956bdd8111e03c944db6e09453c94856d78748f1ba9  /Users/zainabarshad/Desktop/Advanced Critical Infrastructure Security/ACICP314 - Digital Forensics/USB_Acquisition_Lab/Acquisition/MUTAHAR_USB_image.dd
+
+[2026-12-25T15:48:39Z] SHA-256 of ENTIRE source device (after acquisition):
+fd1e465c6be18878f01fc956bdd8111e03c944db6e09453c94856d78748f1ba9  /dev/rdisk4
+
+source (before): fd1e465c6be18878f01fc956bdd8111e03c944db6e09453c94856d78748f1ba9
+image          : fd1e465c6be18878f01fc956bdd8111e03c944db6e09453c94856d78748f1ba9
+source (after) : fd1e465c6be18878f01fc956bdd8111e03c944db6e09453c94856d78748f1ba9
+RESULT: HASHES MATCH - image is a verified bit-for-bit copy
+===== STEP 3 done 2026-12-25T15:48:40Z

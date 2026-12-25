@@ -1,0 +1,19 @@
+===== STEP 1: prepare source drive and evidence file   2026-12-25T15:45:19Z
+ProductName:		macOS
+ProductVersion:		26.6.2
+BuildVersion:		25G83
+Darwin zainabs-MacBook-Air.local 25.6.0 Darwin Kernel Version 25.6.0: Fri Jul 31 19:18:43 PDT 2026; root:xnu-12377.161.14~5/RELEASE_ARM64_T8112 arm64
+hdiutil: hdiutil: version: verb not recognized
+created: /Users/zainabarshad/Desktop/Advanced Critical Infrastructure Security/ACICP314 - Digital Forensics/USB_Acquisition_Lab/Source_Device/MUTAHAR_USB.dmg
+/dev/disk4          	FDisk_partition_scheme         	
+/dev/disk4s1        	DOS_FAT_32                     	/Volumes/MUTAHAR_USB
+
+--- contents of /Volumes/MUTAHAR_USB
+total 3
+drwx------@ 1 zainabarshad  staff    0 Dec 25 20:45 .
+drwxr-xr-x  4 root          wheel  128 Dec 25 20:45 ..
+drwx------  1 zainabarshad  staff  512 Dec 25 20:45 .fseventsd
+-rwx------  1 zainabarshad  staff  201 Dec 25 20:45 mutahar_mughal.txt
+--- mutahar_mughal.txt:
+This file was created by Mutahar Kamran Mughal (C11/26/ACIS/17375) as part of the ACICP314 Digital Forensics practical "USB Disk Image Acquisition and Hash Verification". Created 2026-12-25T15:45:23Z.
+===== STEP 1 done 2026-12-25T15:45:23Z

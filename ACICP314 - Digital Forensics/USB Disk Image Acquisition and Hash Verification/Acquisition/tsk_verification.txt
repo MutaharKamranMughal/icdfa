@@ -1,0 +1,60 @@
+$ sha256sum MUTAHAR_USB_image.dd   (independent check, Linux workstation, 2026-12-25T15:50:58Z)
+fd1e465c6be18878f01fc956bdd8111e03c944db6e09453c94856d78748f1ba9  MUTAHAR_USB_image.dd
+
+$ mmls MUTAHAR_USB_image.dd
+DOS Partition Table
+Offset Sector: 0
+Units are in 512-byte sectors
+
+      Slot      Start        End          Length       Description
+000:  Meta      0000000000   0000000000   0000000001   Primary Table (#0)
+001:  -------   0000000000   0000000000   0000000001   Unallocated
+002:  000:000   0000000001   0000131071   0000131071   Win95 FAT32 (0x0b)
+$ fsstat -o 1 MUTAHAR_USB_image.dd | head
+FILE SYSTEM INFORMATION
+--------------------------------------------
+File System Type: FAT32
+
+OEM Name: BSD  4.4
+Volume ID: 0x695d1c17
+Volume Label (Boot Sector): MUTAHAR_USB
+Volume Label (Root Directory):
+File System Type Label: FAT32   
+Next Free Sector (FS Info): 2054
+Free Sector Count (FS Info): 129016
+
+Sectors before file system: 1
+
+
+$ fls -r -o 1 MUTAHAR_USB_image.dd
+r/r 3:	MUTAHAR_USB (Volume Label Entry)
+d/d 5:	.fseventsd
++ r/r 23:	fseventsd-uuid
++ r/r 26:	000000000cb8a2f3
++ r/r 29:	000000000cb8a2f4
+r/r 8:	mutahar_mughal.txt
+v/v 2064355:	$MBR
+v/v 2064356:	$FAT1
+v/v 2064357:	$FAT2
+V/V 2064358:	$OrphanFiles
+
+$ icat -o 1 MUTAHAR_USB_image.dd 8
+This file was created by Mutahar Kamran Mughal (C11/26/ACIS/17375) as part of the ACICP314 Digital Forensics practical "USB Disk Image Acquisition and Hash Verification". Created 2026-12-25T15:45:23Z.
+
+$ icat ... | sha256sum
+11a98b84aa510184d411021ced088cc3136dc4d6d1db17240622d693586c4dcf  -
+
+$ istat -o 1 MUTAHAR_USB_image.dd 8 | head -20
+Directory Entry: 8
+Allocated
+File Attributes: File, Archive
+Size: 201
+Name: MUTAHA~1.TXT
+
+Directory Entry Times:
+Written:	2026-12-25 20:45:22 (PKT)
+Accessed:	2026-12-25 00:00:00 (PKT)
+Created:	2026-12-25 20:45:23 (PKT)
+
+Sectors:
+2051 

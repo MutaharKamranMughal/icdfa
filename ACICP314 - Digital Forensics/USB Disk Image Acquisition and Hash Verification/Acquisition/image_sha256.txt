@@ -1,0 +1,1 @@
+fd1e465c6be18878f01fc956bdd8111e03c944db6e09453c94856d78748f1ba9  /Users/zainabarshad/Desktop/Advanced Critical Infrastructure Security/ACICP314 - Digital Forensics/USB_Acquisition_Lab/Acquisition/MUTAHAR_USB_image.dd

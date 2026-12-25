@@ -1,0 +1,32 @@
+===== STEP 4: open acquired image read-only   2026-12-25T15:48:53Z
+[2026-12-25T15:48:53Z] detaching source device /dev/disk4 so only the image is mounted
+"disk4" ejected.
+[2026-12-25T15:48:53Z] hdiutil attach -readonly (raw image)
+/dev/disk4          	FDisk_partition_scheme         	
+/dev/disk4s1        	DOS_FAT_32                     	/Volumes/MUTAHAR_USB
+
+--- hdiutil info (image-backed device)
+image-path      : /Users/zainabarshad/Desktop/Advanced Critical Infrastructure Security/ACICP314 - Digital Forensics/USB_Acquisition_Lab/Acquisition/MUTAHAR_USB_image.dd
+/dev/disk4	FDisk_partition_scheme	
+/dev/disk4s1	DOS_FAT_32	/Volumes/MUTAHAR_USB
+
+--- mount flags
+/dev/disk4s1 on /Volumes/MUTAHAR_USB (msdos, local, nodev, nosuid, read-only, noowners, noatime, fskit, mounted by zainabarshad)
+
+--- contents of the image volume
+total 3
+drwx------@ 1 zainabarshad  staff    0 Dec 25 20:45 .
+drwxr-xr-x  4 root          wheel  128 Dec 25 20:48 ..
+drwx------  1 zainabarshad  staff  512 Dec 25 20:48 .fseventsd
+-rwx------  1 zainabarshad  staff  201 Dec 25 20:45 mutahar_mughal.txt
+--- mutahar_mughal.txt from the image:
+This file was created by Mutahar Kamran Mughal (C11/26/ACIS/17375) as part of the ACICP314 Digital Forensics practical "USB Disk Image Acquisition and Hash Verification". Created 2026-12-25T15:45:23Z.
+
+--- write test (must fail on a read-only mount)
+touch: /Volumes/MUTAHAR_USB/write_test: Read-only file system
+write refused: read-only confirmed
+
+[2026-12-25T15:48:55Z] image SHA-256 re-check after read-only mount:
+fd1e465c6be18878f01fc956bdd8111e03c944db6e09453c94856d78748f1ba9  /Users/zainabarshad/Desktop/Advanced Critical Infrastructure Security/ACICP314 - Digital Forensics/USB_Acquisition_Lab/Acquisition/MUTAHAR_USB_image.dd
+fd1e465c6be18878f01fc956bdd8111e03c944db6e09453c94856d78748f1ba9  /Users/zainabarshad/Desktop/Advanced Critical Infrastructure Security/ACICP314 - Digital Forensics/USB_Acquisition_Lab/Acquisition/MUTAHAR_USB_image.dd
+===== STEP 4 done 2026-12-25T15:48:56Z

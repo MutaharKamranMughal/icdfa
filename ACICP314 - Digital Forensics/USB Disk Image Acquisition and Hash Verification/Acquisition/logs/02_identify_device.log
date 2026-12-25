@@ -1,0 +1,27 @@
+===== STEP 2: identify the source device   2026-12-25T15:45:59Z
+Source whole-disk device: /dev/disk4
+
+/dev/disk4 (disk image):
+   #:                       TYPE NAME                    SIZE       IDENTIFIER
+   0:     FDisk_partition_scheme                        +67.1 MB    disk4
+   1:                 DOS_FAT_32 MUTAHAR_USB             67.1 MB    disk4s1
+
+   Device Identifier:         disk4
+   Device Node:               /dev/disk4
+   Whole:                     Yes
+   Part of Whole:             disk4
+   Device / Media Name:       Disk Image
+   Protocol:                  Disk Image
+   Disk Size:                 67.1 MB (67108864 Bytes) (exactly 131072 512-Byte-Units)
+   Device Block Size:         512 Bytes
+   Removable Media:           Removable
+   Virtual:                   Yes
+
+--- backing image (hdiutil info)
+image-path      : /Users/zainabarshad/Desktop/Advanced Critical Infrastructure Security/ACICP314 - Digital Forensics/USB_Acquisition_Lab/Source_Device/MUTAHAR_USB.dmg
+/dev/disk4	FDisk_partition_scheme	
+/dev/disk4s1	DOS_FAT_32	/Volumes/MUTAHAR_USB
+
+brw-r-----  1 zainabarshad  staff  0x1000014 Dec 25 20:45 /dev/disk4
+crw-r-----  1 zainabarshad  staff  0x1000014 Dec 25 20:45 /dev/rdisk4
+===== STEP 2 done 2026-12-25T15:46:00Z
