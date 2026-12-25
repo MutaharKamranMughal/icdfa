@@ -1,0 +1,24 @@
+┌──(examiner@forensics-lab)-[~/searchLab/tsTest]
+└─$ echo "normal file" > fakeTime2.txt && touch -a -m -t 203501231145.20 fakeTime2.txt
+
+┌──(examiner@forensics-lab)-[~/searchLab/tsTest]
+└─$ stat fakeTime2.txt
+  File: fakeTime2.txt
+  Size: 12        	Blocks: 8          IO Block: 4096   regular file
+Device: 254,0	Inode: 959809      Links: 1
+Access: (0644/-rw-r--r--)  Uid: (    0/    root)   Gid: (    0/    root)
+Access: 2035-01-23 11:45:20.000000000 +0500
+Modify: 2035-01-23 11:45:20.000000000 +0500
+Change: 2026-12-25 21:12:26.582482946 +0500
+ Birth: 2026-12-25 21:12:26.580958132 +0500
+
+┌──(examiner@forensics-lab)-[~/searchLab/tsTest]
+└─$ echo "normal file" > fakeTime3.txt && touch -r fakeTime2.txt fakeTime3.txt && stat -c "%n  access=%x  modify=%y  change=%z" fakeTime3.txt
+fakeTime3.txt  access=2035-01-23 11:45:20.000000000 +0500  modify=2035-01-23 11:45:20.000000000 +0500  change=2026-12-25 21:12:26.589311265 +0500
+
+┌──(examiner@forensics-lab)-[~/searchLab/tsTest]
+└─$ find . -type f -newermt "2030-01-01"
+./fakeTime2.txt
+./fakeTime3.txt
+
+# touch forged atime/mtime to the year 2035, but ctime still shows the real time of the change: the inconsistency is itself evidence.

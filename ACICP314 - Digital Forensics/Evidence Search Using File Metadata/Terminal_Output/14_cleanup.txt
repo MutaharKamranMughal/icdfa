@@ -1,0 +1,15 @@
+┌──(examiner@forensics-lab)-[~/searchLab]
+└─$ sudo umount "/media/examiner/NEW VOLUME"
+
+┌──(examiner@forensics-lab)-[~/searchLab]
+└─$ sudo losetup -d /dev/loop0 /dev/loop1
+
+┌──(examiner@forensics-lab)-[~/searchLab]
+└─$ losetup -l
+
+┌──(examiner@forensics-lab)-[~/searchLab]
+└─$ md5sum NTFS.001; sha256sum NTFS.001
+fa7eecd50a691ab3245653ae91b762b2  NTFS.001
+779702a3506ead434a1888c912c750328e82c12142e1d6feb798f2342c4b5d9a  NTFS.001
+
+# Hashes unchanged after examination: the read-only mount did not alter the evidence image.

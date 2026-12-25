@@ -1,0 +1,28 @@
+┌──(examiner@forensics-lab)-[~/searchLab]
+└─$ file NTFS.001
+NTFS.001: DOS/MBR boot sector MS-MBR Windows 7 english at offset 0x163 "Invalid partition table" at offset 0x17b "Error loading operating system" at offset 0x19a "Missing operating system", disk signature 0x9940673b; partition 1 : ID=0x7, start-CHS (0x0,2,3), end-CHS (0x1e,254,63), startsector 128, 509952 sectors
+
+┌──(examiner@forensics-lab)-[~/searchLab]
+└─$ fdisk -l NTFS.001
+Disk NTFS.001: 250.53 MiB, 262694912 bytes, 513076 sectors
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+Disklabel type: dos
+Disk identifier: 0x9940673b
+
+Device     Boot Start    End Sectors  Size Id Type
+NTFS.001p1        128 510079  509952  249M  7 HPFS/NTFS/exFAT
+
+┌──(examiner@forensics-lab)-[~/searchLab]
+└─$ mmls NTFS.001
+DOS Partition Table
+Offset Sector: 0
+Units are in 512-byte sectors
+
+      Slot      Start        End          Length       Description
+000:  Meta      0000000000   0000000000   0000000001   Primary Table (#0)
+001:  -------   0000000000   0000000127   0000000128   Unallocated
+002:  000:000   0000000128   0000510079   0000509952   NTFS / exFAT (0x07)
+003:  -------   0000510080   0000513075   0000002996   Unallocated
+

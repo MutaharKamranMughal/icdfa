@@ -1,0 +1,87 @@
+┌──(examiner@forensics-lab)-[~/searchLab/tsTest]
+└─$ findmnt -no TARGET,FSTYPE,OPTIONS -T .
+/      ext4   rw,relatime,discard,nobarrier,no_prefetch_block_bitmaps,resv_strict,resuid=65534,resgid=65534
+
+┌──(examiner@forensics-lab)-[~/searchLab/tsTest]
+└─$ echo "test for deletion" > testTimeStamp.txt
+
+┌──(examiner@forensics-lab)-[~/searchLab/tsTest]
+└─$ stat testTimeStamp.txt
+  File: testTimeStamp.txt
+  Size: 18        	Blocks: 8          IO Block: 4096   regular file
+Device: 254,0	Inode: 959806      Links: 1
+Access: (0644/-rw-r--r--)  Uid: (    0/    root)   Gid: (    0/    root)
+Access: 2026-12-25 21:12:08.476957485 +0500
+Modify: 2026-12-25 21:12:08.481194247 +0500
+Change: 2026-12-25 21:12:08.481194247 +0500
+ Birth: 2026-12-25 21:12:08.476957485 +0500
+
+# ACTION 1 - modify the content
+┌──(examiner@forensics-lab)-[~/searchLab/tsTest]
+└─$ echo "a second line" >> testTimeStamp.txt
+
+┌──(examiner@forensics-lab)-[~/searchLab/tsTest]
+└─$ stat testTimeStamp.txt
+  File: testTimeStamp.txt
+  Size: 32        	Blocks: 8          IO Block: 4096   regular file
+Device: 254,0	Inode: 959806      Links: 1
+Access: (0644/-rw-r--r--)  Uid: (    0/    root)   Gid: (    0/    root)
+Access: 2026-12-25 21:12:08.476957485 +0500
+Modify: 2026-12-25 21:12:11.488957593 +0500
+Change: 2026-12-25 21:12:11.488957593 +0500
+ Birth: 2026-12-25 21:12:08.476957485 +0500
+
+# ACTION 2 - change the permissions
+┌──(examiner@forensics-lab)-[~/searchLab/tsTest]
+└─$ chmod 600 testTimeStamp.txt
+
+┌──(examiner@forensics-lab)-[~/searchLab/tsTest]
+└─$ stat testTimeStamp.txt
+  File: testTimeStamp.txt
+  Size: 32        	Blocks: 8          IO Block: 4096   regular file
+Device: 254,0	Inode: 959806      Links: 1
+Access: (0600/-rw-------)  Uid: (    0/    root)   Gid: (    0/    root)
+Access: 2026-12-25 21:12:08.476957485 +0500
+Modify: 2026-12-25 21:12:11.488957593 +0500
+Change: 2026-12-25 21:12:14.500957700 +0500
+ Birth: 2026-12-25 21:12:08.476957485 +0500
+
+# ACTION 3 - read the content
+┌──(examiner@forensics-lab)-[~/searchLab/tsTest]
+└─$ cat testTimeStamp.txt
+test for deletion
+a second line
+
+┌──(examiner@forensics-lab)-[~/searchLab/tsTest]
+└─$ stat testTimeStamp.txt
+  File: testTimeStamp.txt
+  Size: 32        	Blocks: 8          IO Block: 4096   regular file
+Device: 254,0	Inode: 959806      Links: 1
+Access: (0600/-rw-------)  Uid: (    0/    root)   Gid: (    0/    root)
+Access: 2026-12-25 21:12:17.512957808 +0500
+Modify: 2026-12-25 21:12:11.488957593 +0500
+Change: 2026-12-25 21:12:14.500957700 +0500
+ Birth: 2026-12-25 21:12:08.476957485 +0500
+
+# ACTION 4 - read the content again (relatime: atime is now newer than mtime)
+┌──(examiner@forensics-lab)-[~/searchLab/tsTest]
+└─$ cat testTimeStamp.txt
+test for deletion
+a second line
+
+┌──(examiner@forensics-lab)-[~/searchLab/tsTest]
+└─$ stat testTimeStamp.txt
+  File: testTimeStamp.txt
+  Size: 32        	Blocks: 8          IO Block: 4096   regular file
+Device: 254,0	Inode: 959806      Links: 1
+Access: (0600/-rw-------)  Uid: (    0/    root)   Gid: (    0/    root)
+Access: 2026-12-25 21:12:17.512957808 +0500
+Modify: 2026-12-25 21:12:11.488957593 +0500
+Change: 2026-12-25 21:12:14.500957700 +0500
+ Birth: 2026-12-25 21:12:08.476957485 +0500
+
+# Search for the file by timestamp
+┌──(examiner@forensics-lab)-[~/searchLab/tsTest]
+└─$ find . -type f -amin -5 -cmin -5 -mmin -5
+./testTimeStamp.txt
+

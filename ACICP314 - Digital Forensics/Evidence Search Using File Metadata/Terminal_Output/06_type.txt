@@ -1,0 +1,17 @@
+┌──(examiner@forensics-lab)-[/media/examiner/NEW VOLUME]
+└─$ find . -type d
+.
+./forTeaching
+./System Volume Information
+
+┌──(examiner@forensics-lab)-[/media/examiner/NEW VOLUME]
+└─$ find . -type f -name "*.txt"
+./forTeaching/hash.txt
+./forTeaching/pdfM57-Jean-hash.txt
+
+┌──(examiner@forensics-lab)-[/media/examiner/NEW VOLUME]
+└─$ find . -type f -iname "*.txt"
+./forTeaching/crack_word_lab.TXT
+./forTeaching/hash.txt
+./forTeaching/pdfM57-Jean-hash.txt
+

@@ -1,0 +1,40 @@
+┌──(examiner@forensics-lab)-[~/searchLab]
+└─$ sudo losetup --partscan --find --show --read-only NTFS.001
+/dev/loop0
+
+┌──(examiner@forensics-lab)-[~/searchLab]
+└─$ lsblk -o NAME,SIZE,RO,TYPE /dev/loop0; ls /dev/loop0p* 2>&1
+NAME    SIZE RO TYPE
+loop0 250.5M  1 loop
+ls: cannot access '/dev/loop0p*': No such file or directory
+[exit status 2]
+
+# The whole disk is attached read-only (RO=1), but this lab VM has no udev, so --partscan produced no partition node.
+# The NTFS partition is therefore attached as its own read-only loop device at its byte offset (mmls: start sector 128 x 512 = 65536).
+┌──(examiner@forensics-lab)-[~/searchLab]
+└─$ sudo losetup --find --show --read-only --offset $((128*512)) --sizelimit $((509952*512)) NTFS.001
+/dev/loop1
+
+┌──(examiner@forensics-lab)-[~/searchLab]
+└─$ losetup -l
+NAME       SIZELIMIT OFFSET AUTOCLEAR RO BACK-FILE                         DIO LOG-SEC
+/dev/loop1 261095424  65536         0  1 /home/examiner/searchLab/NTFS.001   0     512
+/dev/loop0         0      0         0  1 /home/examiner/searchLab/NTFS.001   0     512
+
+┌──(examiner@forensics-lab)-[~/searchLab]
+└─$ sudo blkid /dev/loop1
+/dev/loop1: LABEL="NEW VOLUME" BLOCK_SIZE="512" UUID="A26A72716A7241D9" TYPE="ntfs"
+
+┌──(examiner@forensics-lab)-[~/searchLab]
+└─$ sudo ntfs-3g -o ro /dev/loop1 "/media/examiner/NEW VOLUME"
+
+┌──(examiner@forensics-lab)-[~/searchLab]
+└─$ mount | grep "/media/examiner/NEW VOLUME"
+/dev/loop1 on /media/examiner/NEW VOLUME type fuseblk (ro,relatime,user_id=0,group_id=0,allow_other,blksize=4096)
+
+┌──(examiner@forensics-lab)-[~/searchLab]
+└─$ touch "/media/examiner/NEW VOLUME/write_test.txt"
+touch: cannot touch '/media/examiner/NEW VOLUME/write_test.txt': Read-only file system
+[exit status 1]
+
+# Write attempt refused: the partition loop device is read-only (RO=1) and the file system is mounted ro.

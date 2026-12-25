@@ -1,0 +1,36 @@
+┌──(examiner@forensics-lab)-[/media/examiner/NEW VOLUME]
+└─$ find
+.
+./forTeaching
+./forTeaching/crack_word_lab.TXT
+./forTeaching/encrypted_file_123abc_2013_v.docx
+./forTeaching/hash.txt
+./forTeaching/HelloFAT.docx
+./forTeaching/how_to_crack_pwd_123.pdf
+./forTeaching/how_to_crack_pwd_abc123.pdf
+./forTeaching/M57-Jean_Solution.pdf
+./forTeaching/nps-2008-jean_outlook.pst
+./forTeaching/office2john.py
+./forTeaching/pdf2john.py
+./forTeaching/pdfM57-Jean-hash.txt
+./HelloNTFS.docx
+./System Volume Information
+./System Volume Information/IndexerVolumeGuid
+./System Volume Information/WPSettings.dat
+
+┌──(examiner@forensics-lab)-[/media/examiner/NEW VOLUME]
+└─$ find . -name hash.txt
+./forTeaching/hash.txt
+
+┌──(examiner@forensics-lab)-[/media/examiner/NEW VOLUME]
+└─$ find . -name hash.TXT
+
+# No result: -name is case-sensitive, and the file is hash.txt, not hash.TXT.
+┌──(examiner@forensics-lab)-[/media/examiner/NEW VOLUME]
+└─$ find . -iname hash.TXT
+./forTeaching/hash.txt
+
+┌──(examiner@forensics-lab)-[/media/examiner/NEW VOLUME]
+└─$ find . -type d -name forTeaching
+./forTeaching
+

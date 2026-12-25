@@ -1,0 +1,27 @@
+┌──(examiner@forensics-lab)-[/media/examiner/NEW VOLUME]
+└─$ find . -type f -name "h*"
+./forTeaching/hash.txt
+./forTeaching/how_to_crack_pwd_123.pdf
+./forTeaching/how_to_crack_pwd_abc123.pdf
+
+┌──(examiner@forensics-lab)-[/media/examiner/NEW VOLUME]
+└─$ find . -type f -name "h??h*"
+./forTeaching/hash.txt
+
+┌──(examiner@forensics-lab)-[/media/examiner/NEW VOLUME]
+└─$ find . -type f -name "*123*"
+./forTeaching/encrypted_file_123abc_2013_v.docx
+./forTeaching/how_to_crack_pwd_123.pdf
+./forTeaching/how_to_crack_pwd_abc123.pdf
+
+┌──(examiner@forensics-lab)-[/media/examiner/NEW VOLUME]
+└─$ find . -type f -regextype egrep -regex ".*[0-9]+\..*"
+./forTeaching/how_to_crack_pwd_123.pdf
+./forTeaching/how_to_crack_pwd_abc123.pdf
+
+┌──(examiner@forensics-lab)-[/media/examiner/NEW VOLUME]
+└─$ find . -type f -regextype egrep -regex ".*[A-Z]{3}.*\..*"
+./forTeaching/HelloFAT.docx
+./HelloNTFS.docx
+./System Volume Information/WPSettings.dat
+

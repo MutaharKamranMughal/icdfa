@@ -1,0 +1,41 @@
+┌──(examiner@forensics-lab)-[/media/examiner/NEW VOLUME]
+└─$ ls -l ./forTeaching
+total 4082
+-rwxrwxrwx 1 root root   11514 Oct  8  2018 HelloFAT.docx
+-rwxrwxrwx 1 root root   96290 Oct  6  2018 M57-Jean_Solution.pdf
+-rwxrwxrwx 1 root root      57 Oct  2  2018 crack_word_lab.TXT
+-rwxrwxrwx 1 root root   17920 Oct  2  2018 encrypted_file_123abc_2013_v.docx
+-rwxrwxrwx 1 root root     194 Oct  2  2018 hash.txt
+-rwxrwxrwx 1 root root 1185208 Oct  2  2018 how_to_crack_pwd_123.pdf
+-rwxrwxrwx 1 root root  380207 Oct  2  2018 how_to_crack_pwd_abc123.pdf
+-rwxrwxrwx 1 root root 2326528 Jul 21  2008 nps-2008-jean_outlook.pst
+-rwxrwxrwx 1 root root  134772 Oct  2  2018 office2john.py
+-rwxrwxrwx 1 root root   13904 Oct  6  2018 pdf2john.py
+-rwxrwxrwx 1 root root     191 Oct  6  2018 pdfM57-Jean-hash.txt
+
+┌──(examiner@forensics-lab)-[/media/examiner/NEW VOLUME]
+└─$ find ./forTeaching -type f -perm 777 -print
+./forTeaching/crack_word_lab.TXT
+./forTeaching/encrypted_file_123abc_2013_v.docx
+./forTeaching/hash.txt
+./forTeaching/HelloFAT.docx
+./forTeaching/how_to_crack_pwd_123.pdf
+./forTeaching/how_to_crack_pwd_abc123.pdf
+./forTeaching/M57-Jean_Solution.pdf
+./forTeaching/nps-2008-jean_outlook.pst
+./forTeaching/office2john.py
+./forTeaching/pdf2john.py
+./forTeaching/pdfM57-Jean-hash.txt
+
+┌──(examiner@forensics-lab)-[/media/examiner/NEW VOLUME]
+└─$ find ./forTeaching -type f ! -perm 777 -print
+
+# No result: every file on this read-only NTFS mount is presented with mode 0777 (rwxrwxrwx) by ntfs-3g, so no file lacks 777.
+┌──(examiner@forensics-lab)-[/media/examiner/NEW VOLUME]
+└─$ find . -type f -perm /o=x | head -5
+./forTeaching/crack_word_lab.TXT
+./forTeaching/encrypted_file_123abc_2013_v.docx
+./forTeaching/hash.txt
+./forTeaching/HelloFAT.docx
+./forTeaching/how_to_crack_pwd_123.pdf
+

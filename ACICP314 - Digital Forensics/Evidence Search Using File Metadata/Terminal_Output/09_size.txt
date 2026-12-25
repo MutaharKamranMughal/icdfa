@@ -1,0 +1,25 @@
+┌──(examiner@forensics-lab)-[/media/examiner/NEW VOLUME]
+└─$ find . -type f -size +1M -exec ls -l {} \;
+-rwxrwxrwx 1 root root 1185208 Oct  2  2018 ./forTeaching/how_to_crack_pwd_123.pdf
+-rwxrwxrwx 1 root root 2326528 Jul 21  2008 ./forTeaching/nps-2008-jean_outlook.pst
+
+┌──(examiner@forensics-lab)-[/media/examiner/NEW VOLUME]
+└─$ find . -type f -size +10k -size -300k -exec ls -l {} \;
+-rwxrwxrwx 1 root root 17920 Oct  2  2018 ./forTeaching/encrypted_file_123abc_2013_v.docx
+-rwxrwxrwx 1 root root 11514 Oct  8  2018 ./forTeaching/HelloFAT.docx
+-rwxrwxrwx 1 root root 96290 Oct  6  2018 ./forTeaching/M57-Jean_Solution.pdf
+-rwxrwxrwx 1 root root 134772 Oct  2  2018 ./forTeaching/office2john.py
+-rwxrwxrwx 1 root root 13904 Oct  6  2018 ./forTeaching/pdf2john.py
+-rwxrwxrwx 1 root root 11514 Oct  8  2018 ./HelloNTFS.docx
+
+┌──(examiner@forensics-lab)-[/media/examiner/NEW VOLUME]
+└─$ find . -type f -size +20c -size -200c -exec ls -l {} \;
+-rwxrwxrwx 1 root root 57 Oct  2  2018 ./forTeaching/crack_word_lab.TXT
+-rwxrwxrwx 1 root root 194 Oct  2  2018 ./forTeaching/hash.txt
+-rwxrwxrwx 1 root root 191 Oct  6  2018 ./forTeaching/pdfM57-Jean-hash.txt
+-rwxrwxrwx 1 root root 76 Oct  8  2018 ./System Volume Information/IndexerVolumeGuid
+
+┌──(examiner@forensics-lab)-[/media/examiner/NEW VOLUME]
+└─$ find . -type f -size +10M
+
+# No result: no file inside the image is larger than 10 MiB (the largest is 2,326,528 bytes).

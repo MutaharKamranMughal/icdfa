@@ -1,0 +1,16 @@
+┌──(examiner@forensics-lab)-[~/searchLab/tsTest]
+└─$ sudo mount -t tmpfs -o size=4m,strictatime tmpfs /home/examiner/searchLab/strictLab && findmnt -no TARGET,FSTYPE,OPTIONS /home/examiner/searchLab/strictLab
+/home/examiner/searchLab/strictLab tmpfs  rw,size=4096k
+
+┌──(examiner@forensics-lab)-[~/searchLab/strictLab]
+└─$ echo hello > atimeTest.txt && cat atimeTest.txt >/dev/null && stat -c "%n  atime=%x" atimeTest.txt
+atimeTest.txt  atime=2026-12-25 21:12:20.563347391 +0500
+
+┌──(examiner@forensics-lab)-[~/searchLab/strictLab]
+└─$ cat atimeTest.txt >/dev/null && stat -c "%n  atime=%x" atimeTest.txt
+atimeTest.txt  atime=2026-12-25 21:12:23.568958025 +0500
+
+┌──(examiner@forensics-lab)-[~/searchLab/strictLab]
+└─$ cat atimeTest.txt >/dev/null && stat -c "%n  atime=%x" atimeTest.txt
+atimeTest.txt  atime=2026-12-25 21:12:26.572958132 +0500
+

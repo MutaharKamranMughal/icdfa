@@ -1,0 +1,17 @@
+┌──(examiner@forensics-lab)-[~]
+└─$ mkdir -p searchLab
+
+┌──(examiner@forensics-lab)-[~/searchLab]
+└─$ ls -l
+total 256540
+-rw-r--r-- 1 root root 262694912 Dec 25 21:12 NTFS.001
+
+┌──(examiner@forensics-lab)-[~/searchLab]
+└─$ md5sum NTFS.001
+fa7eecd50a691ab3245653ae91b762b2  NTFS.001
+
+┌──(examiner@forensics-lab)-[~/searchLab]
+└─$ sha256sum NTFS.001
+779702a3506ead434a1888c912c750328e82c12142e1d6feb798f2342c4b5d9a  NTFS.001
+
+# Course reference (slide 6): 262694912 bytes, MD5 fa7eecd50a691ab3245653ae91b762b2

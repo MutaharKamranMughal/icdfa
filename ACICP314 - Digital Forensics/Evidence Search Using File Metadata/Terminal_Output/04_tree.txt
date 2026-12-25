@@ -1,0 +1,22 @@
+┌──(examiner@forensics-lab)-[~/searchLab]
+└─$ tree "/media/examiner/NEW VOLUME"
+/media/examiner/NEW\ VOLUME
+|-- HelloNTFS.docx
+|-- System\ Volume\ Information
+|   |-- IndexerVolumeGuid
+|   `-- WPSettings.dat
+`-- forTeaching
+    |-- HelloFAT.docx
+    |-- M57-Jean_Solution.pdf
+    |-- crack_word_lab.TXT
+    |-- encrypted_file_123abc_2013_v.docx
+    |-- hash.txt
+    |-- how_to_crack_pwd_123.pdf
+    |-- how_to_crack_pwd_abc123.pdf
+    |-- nps-2008-jean_outlook.pst
+    |-- office2john.py
+    |-- pdf2john.py
+    `-- pdfM57-Jean-hash.txt
+
+3 directories, 14 files
+
