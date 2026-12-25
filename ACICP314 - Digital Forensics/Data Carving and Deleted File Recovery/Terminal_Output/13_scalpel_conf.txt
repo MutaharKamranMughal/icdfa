@@ -1,0 +1,38 @@
+┌──(examiner@forensics-lab)-[~/carvingLab]
+└─$ cp /etc/scalpel/scalpel.conf ./scalpel.conf
+
+┌──(examiner@forensics-lab)-[~/carvingLab]
+└─$ grep -n -A4 "GIF and JPG files" scalpel.conf
+84:# GIF and JPG files (very common)
+85-#	gif	y	5000000		\x47\x49\x46\x38\x37\x61	\x00\x3b
+86-#  	gif	y 	5000000		\x47\x49\x46\x38\x39\x61	\x00\x3b
+87-#	jpg	y	5242880		\xff\xd8\xff???Exif		\xff\xd9	REVERSE
+88-#	jpg	y	5242880		\xff\xd8\xff???JFIF		\xff\xd9	REVERSE
+
+┌──(examiner@forensics-lab)-[~/carvingLab]
+└─$ sed -i -E "s/^#(\s+jpg\s+y\s+5242880)/\1/" scalpel.conf
+
+┌──(examiner@forensics-lab)-[~/carvingLab]
+└─$ grep -n -A4 "GIF and JPG files" scalpel.conf
+84:# GIF and JPG files (very common)
+85-#	gif	y	5000000		\x47\x49\x46\x38\x37\x61	\x00\x3b
+86-#  	gif	y 	5000000		\x47\x49\x46\x38\x39\x61	\x00\x3b
+87-	jpg	y	5242880		\xff\xd8\xff???Exif		\xff\xd9	REVERSE
+88-	jpg	y	5242880		\xff\xd8\xff???JFIF		\xff\xd9	REVERSE
+
+┌──(examiner@forensics-lab)-[~/carvingLab]
+└─$ diff /etc/scalpel/scalpel.conf scalpel.conf
+87,88c87,88
+< #	jpg	y	5242880		\xff\xd8\xff???Exif		\xff\xd9	REVERSE
+< #	jpg	y	5242880		\xff\xd8\xff???JFIF		\xff\xd9	REVERSE
+---
+> 	jpg	y	5242880		\xff\xd8\xff???Exif		\xff\xd9	REVERSE
+> 	jpg	y	5242880		\xff\xd8\xff???JFIF		\xff\xd9	REVERSE
+[exit status 1]
+
+┌──(examiner@forensics-lab)-[~/carvingLab]
+└─$ grep -v "^\s*#" scalpel.conf | grep -v "^\s*$"
+	jpg	y	5242880		\xff\xd8\xff???Exif		\xff\xd9	REVERSE
+	jpg	y	5242880		\xff\xd8\xff???JFIF		\xff\xd9	REVERSE
+
+# Only the two JPEG rules (Exif and JFIF headers, footer FF D9, max 5 MiB, REVERSE footer search) are active.

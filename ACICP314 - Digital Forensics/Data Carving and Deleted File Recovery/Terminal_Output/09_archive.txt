@@ -1,0 +1,48 @@
+# Lecture archive (slide 38): wget -q https://raw.githubusercontent.com/frankwxu/digital-forensics-lab/main/Basic_Computer_Skills_for_Forensics/file_carving/usb_image/120M.7z
+┌──(examiner@forensics-lab)-[~/carvingLab]
+└─$ cp evidence/120M.7z . && ls -l 120M.7z
+-r--r--r-- 1 root root 36720470 Dec 25 21:39 120M.7z
+
+┌──(examiner@forensics-lab)-[~/carvingLab]
+└─$ hashdeep -c md5,sha1 120M.7z
+%%%% HASHDEEP-1.0
+%%%% size,md5,sha1,filename
+## Invoked from: /home/examiner/carvingLab
+## # hashdeep -c md5,sha1 120M.7z
+## 
+36720470,dfe7b5424e54cd1bf50d5df47aceeb3c,2810745018afaa2da31dc17a8eb590fca66eeef7,/home/examiner/carvingLab/120M.7z
+
+┌──(examiner@forensics-lab)-[~/carvingLab]
+└─$ md5sum 120M.7z; sha1sum 120M.7z
+dfe7b5424e54cd1bf50d5df47aceeb3c  120M.7z
+2810745018afaa2da31dc17a8eb590fca66eeef7  120M.7z
+
+# Lecture reference (slide 38): MD5 dfe7b5424e54cd1bf50d5df47aceeb3c, SHA-1 2810745018afaa2da31dc17a8eb590fca66eeef7
+┌──(examiner@forensics-lab)-[~/carvingLab]
+└─$ 7z l 120M.7z
+
+7-Zip 23.01 (x64) : Copyright (c) 1999-2023 Igor Pavlov : 2023-06-20
+ 64-bit locale=C.UTF-8 Threads:2 OPEN_MAX:20000
+
+Scanning the drive for archives:
+1 file, 36720470 bytes (36 MiB)
+
+Listing archive: 120M.7z
+
+--
+Path = 120M.7z
+Type = 7z
+Physical Size = 36720470
+Headers Size = 214
+Method = LZMA2:24
+Solid = +
+Blocks = 1
+
+   Date      Time    Attr         Size   Compressed  Name
+------------------- ----- ------------ ------------  ------------------------
+2021-09-23 07:59:31 D...A            0            0  120M
+2021-09-23 07:59:31 ....A    124780544     36720256  120M/usb_fat_carving.001
+2021-09-23 07:59:32 ....A         1685               120M/usb_fat_carving.001.txt
+------------------- ----- ------------ ------------  ------------------------
+2021-09-23 07:59:32          124782229     36720256  2 files, 1 folders
+

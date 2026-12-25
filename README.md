@@ -11,5 +11,6 @@ Private learner evidence repository for the ICDFA Advanced Critical Infrastructu
 | ACICP313 — Advanced Malware Analysis | Lab 4: Lokibot Trojan Decompilation and Controlled Debug Analysis | [`ACICP313 - Advanced Malware Analysis/Lokibot Trojan Decompilation and Controlled Debug Analysis/`](<ACICP313 - Advanced Malware Analysis/Lokibot Trojan Decompilation and Controlled Debug Analysis/>) |
 | ACICP314 — Digital Forensics | USB Disk Image Acquisition and Hash Verification | [`ACICP314 - Digital Forensics/USB Disk Image Acquisition and Hash Verification/`](<ACICP314 - Digital Forensics/USB Disk Image Acquisition and Hash Verification/>) |
 | ACICP314 — Digital Forensics | Evidence Search Using File Metadata | [`ACICP314 - Digital Forensics/Evidence Search Using File Metadata/`](<ACICP314 - Digital Forensics/Evidence Search Using File Metadata/>) |
+| ACICP314 — Digital Forensics | Data Carving and Deleted File Recovery | [`ACICP314 - Digital Forensics/Data Carving and Deleted File Recovery/`](<ACICP314 - Digital Forensics/Data Carving and Deleted File Recovery/>) |
 
 Course-provided source code is not stored here; it is cited by URL and commit in each lab's README and report.

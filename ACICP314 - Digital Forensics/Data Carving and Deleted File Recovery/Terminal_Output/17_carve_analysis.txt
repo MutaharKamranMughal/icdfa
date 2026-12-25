@@ -1,0 +1,22 @@
+# Completeness test: map each carve to the deleted file whose clusters contain its start offset (istat), trim the carve to the true size of that file and compare SHA-256 with the icat-recovered file.
+┌──(examiner@forensics-lab)-[~/carvingLab]
+└─$ python3 /home/claude/lab9/carve_analysis.py
+carved file       start carved len  owner (deleted entry)           offset true len  result
+00000000.jpg    3897344    3048148  B_ub_poe4.bmp                        0  1388484  COMPLETE: SHA-256 match after trim; +1659664 B trailing
+00000001.jpg    5285888    1659604  B_zoom-eubie-mono.bmp                0  1593794  COMPLETE: SHA-256 match after trim; +65810 B trailing
+00000002.jpg    6938624       6868  G_BuiltForThis.gif                   0  5941875  INCOMPLETE: carve shorter than file
+00000003.jpg   12881920    4256310  G_zoom-sc.gif                        0  2540309  COMPLETE: SHA-256 match after trim; +1716001 B trailing
+00000004.jpg   15427584    4223822  J_ub_law.jpg                         0  1692150  COMPLETE: SHA-256 match after trim; +2531672 B trailing
+00000005.jpg   17121280    4248530  J_ub_night.jpg                       0  2515690  COMPLETE: SHA-256 match after trim; +1732840 B trailing
+00000006.jpg   19638272    5229050  nps-2008-jean_outlook.pst            0  2326528  COMPLETE: SHA-256 match after trim; +2902522 B trailing
+00000007.jpg   21358592    5183267  nps-2008-jean_outlook.pst      1720320        ?  EMBEDDED image (decodes); true end unknown
+00000008.jpg     335872    4965752  CarvedImage.jpg                      0    85046  COMPLETE: SHA-256 match after trim; +4880706 B trailing
+00000009.jpg     425822    4875802  File_carving.docx                 3934        ?  EMBEDDED image (decodes); true end unknown
+00000010.jpg    3796992    3148500  i-love-cats-cute-cats.jpg            0    99347  COMPLETE: SHA-256 match after trim; +3049153 B trailing
+00000011.jpg   35350242    4210508  pd_Forensic_Report_Template.pd  106210        ?  EMBEDDED image (decodes); true end unknown
+00000012.jpg   35590996    3969754  pd_Forensic_Report_Template.pd  346964        ?  EMBEDDED image (decodes); true end unknown
+00000013.jpg   36352448    3208302  pp_Number_Systems.pptx          719296        ?  EMBEDDED image (decodes); true end unknown
+00000014.jpg   36393610    3167140  pp_one_page.pptx                 21130        ?  EMBEDDED image (decodes); true end unknown
+00000015.jpg   36571136    2989614  T_Eubie-iphone-5-8.tiff              0    99277  COMPLETE: SHA-256 match after trim; +2890337 B trailing
+00000016.jpg   36671488    2889262  T_youknowus-iphone-5-8.tiff          0   292225  COMPLETE: SHA-256 match after trim; +2597037 B trailing
+

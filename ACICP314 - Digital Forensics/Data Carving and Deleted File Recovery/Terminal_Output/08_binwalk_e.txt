@@ -1,0 +1,57 @@
+┌──(examiner@forensics-lab)-[~/carvingLab]
+└─$ binwalk -e File_carving.docx 2>&1 | grep -m1 -o "Binwalk extraction uses.*--run-as=root."
+Binwalk extraction uses many third party utilities, which may not be secure. If you wish to have extraction utilities executed as the current user, use '--run-as=root'
+
+# Challenge: Binwalk 2.3.3 refuses to run extraction helpers as root unless --run-as=root is given explicitly (the lecture used an older Kali build).
+┌──(examiner@forensics-lab)-[~/carvingLab]
+└─$ binwalk -e --run-as=root File_carving.docx | head -9
+
+DECIMAL       HEXADECIMAL     DESCRIPTION
+--------------------------------------------------------------------------------
+0             0x0             Zip archive data, at least v2.0 to extract, compressed size: 358, uncompressed size: 1364, name: [Content_Types].xml
+927           0x39F           Zip archive data, at least v2.0 to extract, compressed size: 239, uncompressed size: 590, name: _rels/.rels
+1727          0x6BF           Zip archive data, at least v2.0 to extract, compressed size: 328, uncompressed size: 1149, name: word/_rels/document.xml.rels
+2377          0x949           Zip archive data, at least v2.0 to extract, compressed size: 1458, uncompressed size: 4120, name: word/document.xml
+3882          0xF2A           Zip archive data, at least v1.0 to extract, compressed size: 85046, uncompressed size: 85046, name: word/media/image1.jpeg
+88980         0x15B94         Zip archive data, at least v2.0 to extract, compressed size: 1571, uncompressed size: 6795, name: word/theme/theme1.xml
+
+┌──(examiner@forensics-lab)-[~/carvingLab]
+└─$ ls _File_carving.docx.extracted/; ls -l _File_carving.docx.extracted/word/media/
+0.zip
+15B94.zip
+161EA.zip
+1665D.zip
+16798.zip
+16A40.zip
+175DC.zip
+177D1.zip
+39F.zip
+6BF.zip
+949.zip
+F2A.zip
+[Content_Types].xml
+_rels
+docProps
+word
+total 84
+-rw-r--r-- 1 root root 85046 Jan  1  1980 image1.jpeg
+
+┌──(examiner@forensics-lab)-[~/carvingLab]
+└─$ IMG=$(find _File_carving.docx.extracted -name "image1.jpeg" | head -1); echo "$IMG"; file "$IMG"; md5sum "$IMG" cat_again.jpg; sha256sum "$IMG" cat_again.jpg
+_File_carving.docx.extracted/word/media/image1.jpeg
+_File_carving.docx.extracted/word/media/image1.jpeg: JPEG image data, JFIF standard 1.01, resolution (DPI), density 220x220, segment length 16, baseline, precision 8, 360x540, components 3
+597cef9fa6bab3b73312e8e274364b04  _File_carving.docx.extracted/word/media/image1.jpeg
+597cef9fa6bab3b73312e8e274364b04  cat_again.jpg
+eee248644fe8235ea159514fbe1518af8cb269cf1f76ddba1dfb3a6d94092f24  _File_carving.docx.extracted/word/media/image1.jpeg
+eee248644fe8235ea159514fbe1518af8cb269cf1f76ddba1dfb3a6d94092f24  cat_again.jpg
+
+┌──(examiner@forensics-lab)-[~/carvingLab]
+└─$ cmp "$(find _File_carving.docx.extracted -name image1.jpeg | head -1)" cat_again.jpg && echo "IDENTICAL: dd carve and binwalk -e extraction match"
+IDENTICAL: dd carve and binwalk -e extraction match
+
+┌──(examiner@forensics-lab)-[~/carvingLab]
+└─$ 7z l File_carving.docx | grep -i media; unzip -p File_carving.docx word/media/image1.jpeg | sha256sum
+1980-01-01 00:00:00 .....        85046        85046  word/media/image1.jpeg
+eee248644fe8235ea159514fbe1518af8cb269cf1f76ddba1dfb3a6d94092f24  -
+
+# Third, independent cross-check: unzip extraction of word/media/image1.jpeg has the same SHA-256.

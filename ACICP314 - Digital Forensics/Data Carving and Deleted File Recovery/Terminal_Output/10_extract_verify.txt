@@ -1,0 +1,113 @@
+┌──(examiner@forensics-lab)-[~/carvingLab]
+└─$ 7z e 120M.7z
+
+7-Zip 23.01 (x64) : Copyright (c) 1999-2023 Igor Pavlov : 2023-06-20
+ 64-bit locale=C.UTF-8 Threads:2 OPEN_MAX:20000
+
+Scanning the drive for archives:
+1 file, 36720470 bytes (36 MiB)
+
+Extracting archive: 120M.7z
+--
+Path = 120M.7z
+Type = 7z
+Physical Size = 36720470
+Headers Size = 214
+Method = LZMA2:24
+Solid = +
+Blocks = 1
+
+Everything is Ok
+
+Folders: 1
+Files: 2
+Size:       124782229
+Compressed: 36720470
+
+┌──(examiner@forensics-lab)-[~/carvingLab]
+└─$ ls -l usb_fat_carving.001 usb_fat_carving.001.txt
+-rw-r--r-- 1 root root 124780544 Sep 23  2021 usb_fat_carving.001
+-rw-r--r-- 1 root root      1685 Sep 23  2021 usb_fat_carving.001.txt
+
+┌──(examiner@forensics-lab)-[~/carvingLab]
+└─$ hashdeep -c md5,sha1 usb_fat_carving.001
+%%%% HASHDEEP-1.0
+%%%% size,md5,sha1,filename
+## Invoked from: /home/examiner/carvingLab
+## # hashdeep -c md5,sha1 usb_fat_carving.001
+## 
+124780544,ba4a1d0ba49f4a6667b00a3b3e85e604,bcc2d49fd49c9521ecb1739f6542c6bf327375ef,/home/examiner/carvingLab/usb_fat_carving.001
+
+┌──(examiner@forensics-lab)-[~/carvingLab]
+└─$ cat usb_fat_carving.001.txt | grep -i "checksum"
+ MD5 checksum:    ba4a1d0ba49f4a6667b00a3b3e85e604
+ SHA1 checksum:   bcc2d49fd49c9521ecb1739f6542c6bf327375ef
+ MD5 checksum:    ba4a1d0ba49f4a6667b00a3b3e85e604 : verified
+ SHA1 checksum:   bcc2d49fd49c9521ecb1739f6542c6bf327375ef : verified
+
+┌──(examiner@forensics-lab)-[~/carvingLab]
+└─$ cat usb_fat_carving.001.txt
+﻿Created By AccessData® FTK® Imager 4.5.0.3 
+
+Case Information: 
+Acquired using: ADI4.5.0.3
+Case Number: USB File Carving
+Evidence Number: UB-002
+Unique description: USB files used for file carving
+Examiner: Frank Xu
+Notes: University of Baltimore
+
+--------------------------------------------------------------
+
+Information for D:\cloud_storage\OneDrive - University of Baltimore\UBal\research\DOJ\DOJ_Team_Repository\DOJ_Case_Study\0_Basic_Computer_Skills_for_Forensics\file_carving\usb_image\120M\usb_fat_carving:
+
+Physical Evidentiary Item (Source) Information:
+[Device Info]
+ Source Type: Physical
+[Drive Geometry]
+ Cylinders: 15
+ Tracks per Cylinder: 255
+ Sectors per Track: 63
+ Bytes per Sector: 512
+ Sector Count: 243,712
+[Physical Drive Information]
+ Drive Model: General UDisk USB Device
+ Drive Serial Number: 	
+ Drive Interface Type: USB
+ Removable drive: True
+ Source data size: 119 MB
+ Sector count:    243712
+[Computed Hashes]
+ MD5 checksum:    ba4a1d0ba49f4a6667b00a3b3e85e604
+ SHA1 checksum:   bcc2d49fd49c9521ecb1739f6542c6bf327375ef
+
+Image Information:
+ Acquisition started:   Wed Sep 22 22:59:16 2021
+ Acquisition finished:  Wed Sep 22 22:59:31 2021
+ Segment list:
+  D:\cloud_storage\OneDrive - University of Baltimore\UBal\research\DOJ\DOJ_Team_Repository\DOJ_Case_Study\0_Basic_Computer_Skills_for_Forensics\file_carving\usb_image\120M\usb_fat_carving.001
+
+Image Verification Results:
+ Verification started:  Wed Sep 22 22:59:32 2021
+ Verification finished: Wed Sep 22 22:59:32 2021
+ MD5 checksum:    ba4a1d0ba49f4a6667b00a3b3e85e604 : verified
+ SHA1 checksum:   bcc2d49fd49c9521ecb1739f6542c6bf327375ef : verified
+
+┌──(examiner@forensics-lab)-[~/carvingLab]
+└─$ A=$(md5sum usb_fat_carving.001 | cut -d" " -f1); B=$(grep -i "MD5 checksum:" usb_fat_carving.001.txt | head -1 | tr -d "\r" | awk "{print \$NF}"); echo "computed MD5  $A"; echo "supplied MD5  $B"; [ "$A" = "$B" ] && echo "MD5 MATCH"
+computed MD5  ba4a1d0ba49f4a6667b00a3b3e85e604
+supplied MD5  ba4a1d0ba49f4a6667b00a3b3e85e604
+MD5 MATCH
+
+┌──(examiner@forensics-lab)-[~/carvingLab]
+└─$ A=$(sha1sum usb_fat_carving.001 | cut -d" " -f1); B=$(grep -i "SHA1 checksum:" usb_fat_carving.001.txt | head -1 | tr -d "\r" | awk "{print \$NF}"); echo "computed SHA1 $A"; echo "supplied SHA1 $B"; [ "$A" = "$B" ] && echo "SHA-1 MATCH"
+computed SHA1 bcc2d49fd49c9521ecb1739f6542c6bf327375ef
+supplied SHA1 bcc2d49fd49c9521ecb1739f6542c6bf327375ef
+SHA-1 MATCH
+
+┌──(examiner@forensics-lab)-[~/carvingLab]
+└─$ chmod 444 usb_fat_carving.001 && sha256sum usb_fat_carving.001 && ls -l usb_fat_carving.001
+9bfe4b5634ade30764f0e581a4686930f7fab0472378595b789b0cdb248c91d9  usb_fat_carving.001
+-r--r--r-- 1 root root 124780544 Sep 23  2021 usb_fat_carving.001
+
+# The extracted image is set read-only; all tools below only read it.

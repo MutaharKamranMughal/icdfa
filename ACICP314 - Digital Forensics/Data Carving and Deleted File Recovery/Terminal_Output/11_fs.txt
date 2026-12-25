@@ -1,0 +1,56 @@
+┌──(examiner@forensics-lab)-[~/carvingLab]
+└─$ fdisk -l usb_fat_carving.001
+Disk usb_fat_carving.001: 119 MiB, 124780544 bytes, 243712 sectors
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+Disklabel type: dos
+Disk identifier: 0xa1159a00
+
+Device                Boot Start    End Sectors   Size Id Type
+usb_fat_carving.001p1 *      128 243711  243584 118.9M  e W95 FAT16 (LBA)
+
+┌──(examiner@forensics-lab)-[~/carvingLab]
+└─$ mmls usb_fat_carving.001
+DOS Partition Table
+Offset Sector: 0
+Units are in 512-byte sectors
+
+      Slot      Start        End          Length       Description
+000:  Meta      0000000000   0000000000   0000000001   Primary Table (#0)
+001:  -------   0000000000   0000000127   0000000128   Unallocated
+002:  000:000   0000000128   0000243711   0000243584   Win95 FAT16 (0x0e)
+
+┌──(examiner@forensics-lab)-[~/carvingLab]
+└─$ fsstat -o 128 usb_fat_carving.001 | head -30
+FILE SYSTEM INFORMATION
+--------------------------------------------
+File System Type: FAT16
+
+OEM Name: MSDOS5.0
+Volume ID: 0x94105672
+Volume Label (Boot Sector): NO NAME    
+Volume Label (Root Directory): USB        
+File System Type Label: FAT16   
+
+Sectors before file system: 128
+
+File System Layout (in sectors)
+Total Range: 0 - 243583
+* Reserved: 0 - 3
+** Boot Sector: 0
+* FAT 0: 4 - 241
+* FAT 1: 242 - 479
+* Data Area: 480 - 243583
+** Root Directory: 480 - 511
+** Cluster Area: 512 - 243583
+
+METADATA INFORMATION
+--------------------------------------------
+Range: 2 - 3889670
+Root Directory: 2
+
+CONTENT INFORMATION
+--------------------------------------------
+Sector Size: 512
+

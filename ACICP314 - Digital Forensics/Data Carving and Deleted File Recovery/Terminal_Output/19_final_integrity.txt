@@ -1,0 +1,8 @@
+┌──(examiner@forensics-lab)-[~/carvingLab]
+└─$ sha256sum evidence/* usb_fat_carving.001
+2d2a3d93c9ec65bcad9f89c9894429ea72caa8add07726a3b96ec9a6ab6a58ce  evidence/120M.7z
+a8c1d11f78a2df8a7f2e618320c7a3fc97438bc36c07de9fc12a2673588e38bf  evidence/File_carving.docx
+238ff34393c50e52c0e8b14fcff8ec7dc29e23914dbc435f8ef998d172a91468  evidence/J_ub_law.jpg
+9bfe4b5634ade30764f0e581a4686930f7fab0472378595b789b0cdb248c91d9  usb_fat_carving.001
+
+# Original evidence files and the extracted USB image are unchanged at the end of the lab.

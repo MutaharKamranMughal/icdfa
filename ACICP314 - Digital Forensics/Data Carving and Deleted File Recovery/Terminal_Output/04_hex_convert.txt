@@ -1,0 +1,36 @@
+┌──(examiner@forensics-lab)-[~/carvingLab]
+└─$ xxd -p J_ub_law.jpg | head -5
+ffd8ffe117f045786966000049492a000800000010000001030001000000
+401300000101030001000000d00c00000201030003000000ce0000000601
+030001000000020000000f01020012000000d40000001001020009000000
+e60000001201030001000000010000001501030001000000030000001a01
+050001000000ef0000001b01050001000000f70000002801030001000000
+
+┌──(examiner@forensics-lab)-[~/carvingLab]
+└─$ xxd -p J_ub_law.jpg | head -5 | grep -i -o "ffd8ffe1"
+ffd8ffe1
+
+┌──(examiner@forensics-lab)-[~/carvingLab]
+└─$ xxd -p J_ub_law.jpg | tail -2 | grep -i -o "ffd9$"
+ffd9
+
+# Plain hexdump wraps every 30 bytes; a signature split across two lines cannot be found by grep until newlines are removed.
+┌──(examiner@forensics-lab)-[~/carvingLab]
+└─$ xxd -p J_ub_law.jpg | head -3 | tr -d "\n"; echo
+ffd8ffe117f045786966000049492a000800000010000001030001000000401300000101030001000000d00c00000201030003000000ce0000000601030001000000020000000f01020012000000d40000001001020009000000
+
+┌──(examiner@forensics-lab)-[~/carvingLab]
+└─$ xxd -p J_ub_law.jpg | tr -d "\n" > J_ub_law_hexdump.txt; ls -l J_ub_law_hexdump.txt; head -c 96 J_ub_law_hexdump.txt; echo
+-rw-r--r-- 1 root root 3384300 Dec 25 21:39 J_ub_law_hexdump.txt
+ffd8ffe117f045786966000049492a000800000010000001030001000000401300000101030001000000d00c00000201
+
+┌──(examiner@forensics-lab)-[~/carvingLab]
+└─$ grep -o -b "ffd8ffe1" J_ub_law_hexdump.txt | head -1; grep -o "ffd9$" J_ub_law_hexdump.txt
+0:ffd8ffe1
+ffd9
+
+┌──(examiner@forensics-lab)-[~/carvingLab]
+└─$ wc -c J_ub_law_hexdump.txt; echo "expected 2 x 1692150 = $((2*1692150)) hex characters"
+3384300 J_ub_law_hexdump.txt
+expected 2 x 1692150 = 3384300 hex characters
+

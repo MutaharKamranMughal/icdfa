@@ -1,0 +1,23 @@
+# Metadata-based recovery for comparison: icat follows the deleted directory entry (name, size, first cluster).
+┌──(examiner@forensics-lab)-[~/carvingLab]
+└─$ icat -o 128 usb_fat_carving.001 41 > recovered_J_ub_law.jpg; ls -l recovered_J_ub_law.jpg; file recovered_J_ub_law.jpg | cut -c1-110
+-rw-r--r-- 1 root root 1692150 Dec 25 21:39 recovered_J_ub_law.jpg
+recovered_J_ub_law.jpg: JPEG image data, Exif standard: [TIFF image data, little-endian, direntries=16, height
+
+┌──(examiner@forensics-lab)-[~/carvingLab]
+└─$ sha256sum recovered_J_ub_law.jpg evidence/J_ub_law.jpg
+238ff34393c50e52c0e8b14fcff8ec7dc29e23914dbc435f8ef998d172a91468  recovered_J_ub_law.jpg
+238ff34393c50e52c0e8b14fcff8ec7dc29e23914dbc435f8ef998d172a91468  evidence/J_ub_law.jpg
+
+# The deleted J_ub_law.jpg recovered through file-system metadata is identical to the lecture sample (same SHA-256), with its long file name and timestamps.
+┌──(examiner@forensics-lab)-[~/carvingLab]
+└─$ for n in 15:B_ub_poe4.bmp 18:B_zoom-eubie-mono.bmp 33:G_BuiltForThis.gif 35:G_zoom-sc.gif 47:nps-2008-jean_outlook.pst 74:T_Eubie-iphone-5-8.tiff 78:T_youknowus-iphone-5-8.tiff; do i=${n%%:*}; f=${n#*:}; printf "%-28s %s\n" "$f" "$(icat -o 128 usb_fat_carving.001 $i | file -b - | cut -c1-60)"; done
+B_ub_poe4.bmp                JPEG image data, Exif standard: [TIFF image data, big-endian
+B_zoom-eubie-mono.bmp        JPEG image data, Exif standard: [TIFF image data, big-endian
+G_BuiltForThis.gif           JPEG image data, Exif standard: [TIFF image data, big-endian
+G_zoom-sc.gif                JPEG image data, Exif standard: [TIFF image data, big-endian
+nps-2008-jean_outlook.pst    JPEG image data, Exif standard: [TIFF image data, big-endian
+T_Eubie-iphone-5-8.tiff      JPEG image data, JFIF standard 1.02, aspect ratio, density 1
+T_youknowus-iphone-5-8.tiff  JPEG image data, JFIF standard 1.02, aspect ratio, density 1
+
+# Seven deleted files have misleading extensions (.bmp/.gif/.tiff/.pst) but JPEG content: signature analysis, not the name, identifies the true type.

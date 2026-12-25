@@ -1,0 +1,23 @@
+┌──(examiner@forensics-lab)-[~/carvingLab]
+└─$ xxd -r -p J_ub_law_hexdump.txt J_ub_law_reverse_dump.jpg
+
+┌──(examiner@forensics-lab)-[~/carvingLab]
+└─$ ls -l J_ub_law.jpg J_ub_law_reverse_dump.jpg
+-r--r--r-- 1 root root 1692150 Dec 25 21:39 J_ub_law.jpg
+-rw-r--r-- 1 root root 1692150 Dec 25 21:39 J_ub_law_reverse_dump.jpg
+
+┌──(examiner@forensics-lab)-[~/carvingLab]
+└─$ file J_ub_law_reverse_dump.jpg
+J_ub_law_reverse_dump.jpg: JPEG image data, Exif standard: [TIFF image data, little-endian, direntries=16, height=3280, bps=206, PhotometricInterpretation=RGB, manufacturer=NIKON CORPORATION, model=NIKON D4, orientation=upper-left, width=4928], baseline, precision 8, 1920x1080, components 3
+
+┌──(examiner@forensics-lab)-[~/carvingLab]
+└─$ md5sum J_ub_law.jpg J_ub_law_reverse_dump.jpg; sha256sum J_ub_law.jpg J_ub_law_reverse_dump.jpg
+83a360ac7f7e0ca318e5bfe39f95f137  J_ub_law.jpg
+83a360ac7f7e0ca318e5bfe39f95f137  J_ub_law_reverse_dump.jpg
+238ff34393c50e52c0e8b14fcff8ec7dc29e23914dbc435f8ef998d172a91468  J_ub_law.jpg
+238ff34393c50e52c0e8b14fcff8ec7dc29e23914dbc435f8ef998d172a91468  J_ub_law_reverse_dump.jpg
+
+┌──(examiner@forensics-lab)-[~/carvingLab]
+└─$ cmp J_ub_law.jpg J_ub_law_reverse_dump.jpg && echo "IDENTICAL: reconstruction is byte-for-byte equal to the original"
+IDENTICAL: reconstruction is byte-for-byte equal to the original
+

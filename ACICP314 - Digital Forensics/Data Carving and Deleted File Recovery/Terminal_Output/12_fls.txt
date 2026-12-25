@@ -1,0 +1,143 @@
+┌──(examiner@forensics-lab)-[~/carvingLab]
+└─$ fls -o 128 usb_fat_carving.001
+r/r 3:	USB         (Volume Label Entry)
+d/d 6:	System Volume Information
+r/r * 7:	_est
+r/r 10:	.dropbox.device
+d/d * 13:	old_File_Carving_files
+r/r * 15:	B_ub_poe4.bmp
+r/r * 18:	B_zoom-eubie-mono.bmp
+r/r * 21:	Ballardlab8.java
+r/r * 24:	brittLab10.java
+r/r * 27:	DO_example.doc
+r/r * 30:	DO_example2.doc
+r/r * 33:	G_BuiltForThis.gif
+r/r * 35:	G_zoom-sc.gif
+r/r * 37:	H_Form.html
+r/r * 39:	H_hello.html
+r/r * 41:	J_ub_law.jpg
+r/r * 44:	J_ub_night.jpg
+r/r * 47:	nps-2008-jean_outlook.pst
+r/r * 50:	P_CAS-zoom-6.png
+r/r * 53:	P_MSB_1_zoom.png
+r/r * 57:	pd_Evidence_search_techniques.pdf
+r/r * 61:	pd_Forensic_Report_Template.pdf
+r/r * 64:	pp_Number_Systems.pptx
+r/r * 67:	pp_one_page.pptx
+r/r 69:	readme.docx
+r/r 70:	readme.txt
+r/r * 71:	_tf_1.rtf
+r/r * 74:	T_Eubie-iphone-5-8.tiff
+r/r * 78:	T_youknowus-iphone-5-8.tiff
+r/r * 81:	W_axloadcomplete.wav
+r/r * 84:	W_speaker_test_sound.wav
+r/r * 86:	Z_file.zip
+r/r * 88:	江莎莎行踪轨迹.doc
+r/r * 91:	nps-2008-jean_outlook.pst
+v/v 3889667:	$MBR
+v/v 3889668:	$FAT1
+v/v 3889669:	$FAT2
+V/V 3889670:	$OrphanFiles
+
+┌──(examiner@forensics-lab)-[~/carvingLab]
+└─$ fls -o 128 -r -d usb_fat_carving.001
+r/r * 7:	_est
+d/d * 13:	old_File_Carving_files
+r/r * 711:	old_File_Carving_files/CarvedImage.jpg
+r/r * 714:	old_File_Carving_files/File_carving.docx
+r/r * 717:	old_File_Carving_files/File_Carving.pptx
+r/r * 720:	old_File_Carving_files/i-love-cats-cute-cats.jpg
+r/r * 15:	B_ub_poe4.bmp
+r/r * 18:	B_zoom-eubie-mono.bmp
+r/r * 21:	Ballardlab8.java
+r/r * 24:	brittLab10.java
+r/r * 27:	DO_example.doc
+r/r * 30:	DO_example2.doc
+r/r * 33:	G_BuiltForThis.gif
+r/r * 35:	G_zoom-sc.gif
+r/r * 37:	H_Form.html
+r/r * 39:	H_hello.html
+r/r * 41:	J_ub_law.jpg
+r/r * 44:	J_ub_night.jpg
+r/r * 47:	nps-2008-jean_outlook.pst
+r/r * 50:	P_CAS-zoom-6.png
+r/r * 53:	P_MSB_1_zoom.png
+r/r * 57:	pd_Evidence_search_techniques.pdf
+r/r * 61:	pd_Forensic_Report_Template.pdf
+r/r * 64:	pp_Number_Systems.pptx
+r/r * 67:	pp_one_page.pptx
+r/r * 71:	_tf_1.rtf
+r/r * 74:	T_Eubie-iphone-5-8.tiff
+r/r * 78:	T_youknowus-iphone-5-8.tiff
+r/r * 81:	W_axloadcomplete.wav
+r/r * 84:	W_speaker_test_sound.wav
+r/r * 86:	Z_file.zip
+r/r * 88:	江莎莎行踪轨迹.doc
+r/r * 91:	nps-2008-jean_outlook.pst
+
+┌──(examiner@forensics-lab)-[~/carvingLab]
+└─$ echo "allocated files: $(fls -o 128 -r -u usb_fat_carving.001 | grep -c "^r/r\|^+ r/r")   deleted entries: $(fls -o 128 -r -d usb_fat_carving.001 | grep -c "\*")"
+allocated files: 5   deleted entries: 33
+
+┌──(examiner@forensics-lab)-[~/carvingLab]
+└─$ fls -o 128 -r -d usb_fat_carving.001 | grep -i "\.jpg"
+r/r * 711:	old_File_Carving_files/CarvedImage.jpg
+r/r * 720:	old_File_Carving_files/i-love-cats-cute-cats.jpg
+r/r * 41:	J_ub_law.jpg
+r/r * 44:	J_ub_night.jpg
+
+┌──(examiner@forensics-lab)-[~/carvingLab]
+└─$ for i in $(fls -o 128 -r -d usb_fat_carving.001 | grep -i "J_ub_law.jpg\|J_ub_night.jpg" | sed "s/.*\* \([0-9]*\).*/\1/"); do echo "== inode $i"; istat -o 128 usb_fat_carving.001 $i | sed -n "1,25p"; done
+== inode 41
+Directory Entry: 41
+Not Allocated
+File Attributes: File, Archive
+Size: 1692150
+Name: __UB_LAW.JPG
+
+Directory Entry Times:
+Written:	2021-09-22 16:35:18 (PKT)
+Accessed:	2021-09-22 00:00:00 (PKT)
+Created:	2021-09-22 22:55:47 (PKT)
+
+Sectors:
+30004 30005 30006 30007 30008 30009 30010 30011 
+30012 30013 30014 30015 30016 30017 30018 30019 
+30020 30021 30022 30023 30024 30025 30026 30027 
+30028 30029 30030 30031 30032 30033 30034 30035 
+30036 30037 30038 30039 30040 30041 30042 30043 
+30044 30045 30046 30047 30048 30049 30050 30051 
+30052 30053 30054 30055 30056 30057 30058 30059 
+30060 30061 30062 30063 30064 30065 30066 30067 
+30068 30069 30070 30071 30072 30073 30074 30075 
+30076 30077 30078 30079 30080 30081 30082 30083 
+30084 30085 30086 30087 30088 30089 30090 30091 
+30092 30093 30094 30095 30096 30097 30098 30099 
+30100 30101 30102 30103 30104 30105 30106 30107 
+== inode 44
+Directory Entry: 44
+Not Allocated
+File Attributes: File, Archive
+Size: 2515690
+Name: __UB_N~1.JPG
+
+Directory Entry Times:
+Written:	2021-09-22 16:34:52 (PKT)
+Accessed:	2021-09-22 00:00:00 (PKT)
+Created:	2021-09-22 22:55:48 (PKT)
+
+Sectors:
+33312 33313 33314 33315 33316 33317 33318 33319 
+33320 33321 33322 33323 33324 33325 33326 33327 
+33328 33329 33330 33331 33332 33333 33334 33335 
+33336 33337 33338 33339 33340 33341 33342 33343 
+33344 33345 33346 33347 33348 33349 33350 33351 
+33352 33353 33354 33355 33356 33357 33358 33359 
+33360 33361 33362 33363 33364 33365 33366 33367 
+33368 33369 33370 33371 33372 33373 33374 33375 
+33376 33377 33378 33379 33380 33381 33382 33383 
+33384 33385 33386 33387 33388 33389 33390 33391 
+33392 33393 33394 33395 33396 33397 33398 33399 
+33400 33401 33402 33403 33404 33405 33406 33407 
+33408 33409 33410 33411 33412 33413 33414 33415 
+
